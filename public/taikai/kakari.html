@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow">
+  <title>係の方へ ― コマドリのセットが届いたら | コマドリ</title>
+  <meta name="description" content="大会やクラブにお送りしたコマドリのセット（iPhone・スタンド・ルーター）の使い方。箱を開けてから返送までの手順、困ったとき、記録表。" />
+  <style>
+    :root{ --bg:#ffffff; --card:#f9f9f9; --text:#111111; --muted:#555555; --accent:#0077cc; --border:#dddddd; --hi:#e5672e; }
+    *{ box-sizing:border-box }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Hiragino Kaku Gothic ProN", Meiryo, "Noto Sans JP", sans-serif; line-height:1.75; }
+    a{ color:var(--accent); text-decoration:none } a:hover{ text-decoration:underline }
+    header.top{ padding:36px 16px 12px; border-bottom:1px solid var(--border); background:linear-gradient(180deg, rgba(0,0,0,0.02), transparent); }
+    .wrap{ max-width:760px; margin:0 auto; padding:0 16px }
+    .title{ font-size:clamp(21px, 2.6vw, 30px); font-weight:800; margin:0; line-height:1.4 }
+    .sub{ color:var(--muted); margin-top:6px; font-size:14px }
+    main{ padding:20px 0 64px }
+    .card{ background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 18px; margin:16px 0 }
+    .key{ border:2px solid var(--hi); background:#fff7f2 }
+    .key-h{ font-weight:800; color:var(--hi); font-size:16px }
+    .key-list{ margin:6px 0 4px; padding-left:1.4em } .key-list li{ margin:6px 0 }
+    h2{ font-size:20px; margin:30px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border) }
+    h3{ font-size:18px; margin:2px 0 8px }
+    p{ margin:8px 0 } .muted{ color:var(--muted) } .small{ font-size:13.5px }
+    .toc{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 4px }
+    .toc a{ padding:5px 12px; border-radius:999px; background:#f2f2f4; color:#111; font-size:14px; font-weight:700 }
+    ul.check{ list-style:none; padding:0; margin:8px 0 } ul.check li{ padding-left:1.6em; position:relative; margin:6px 0 }
+    ul.check li::before{ content:"□"; position:absolute; left:0; color:var(--muted) }
+    ol.steps-plain{ padding-left:1.4em } ol.steps-plain li{ margin:8px 0 }
+    .step{ display:flex; gap:12px; padding:16px 0; border-bottom:1px solid #eee }
+    .num{ flex:0 0 34px; height:34px; border-radius:50%; background:var(--hi); color:#fff; font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center; margin-top:2px }
+    .step-body{ flex:1; min-width:0 }
+    .pics{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:6px 0 8px }
+    .pics img{ width:40%; height:auto; border-radius:10px; border:1px solid var(--border); display:block }
+    .pics .fig{ flex:1 1 55%; min-width:240px }
+    .fig svg{ width:100%; height:auto; display:block }
+    ol.taps{ padding-left:1.4em; margin:6px 0 } ol.taps li{ margin:5px 0 }
+    .btn{ display:inline-block; margin:1px 2px; padding:0 8px; border-radius:6px; background:#fff0e8; border:1px solid #f3c3a8; font-weight:700; line-height:1.6; white-space:nowrap }
+    dl.faq dt{ font-weight:800; margin-top:14px } dl.faq dd{ margin:2px 0 0 0 }
+    .contact{ margin-top:20px }
+    table.rec{ width:100%; border-collapse:collapse; font-size:13px; table-layout:fixed }
+    table.rec th, table.rec td{ border:1px solid #888; padding:4px; height:34px; text-align:left; overflow:hidden }
+    table.rec th{ background:#f2f2f4; font-size:12px; height:auto }
+    .c-no{ width:3em; text-align:center !important } .c-k{ width:5.2em; text-align:center !important } th.c-k{ font-size:10.5px; letter-spacing:-0.02em } .c-tk{ width:2.6em } .c-t{ width:4.6em }
+    footer{ border-top:1px solid var(--border); padding:20px 0; color:var(--muted); font-size:12px }
+    @media (max-width: 520px){ .pics img{ width:58% } .pics .fig{ flex-basis:100% } }
+    @media print{
+      @page{ size:A4; margin:12mm }
+      .nk-head, .toc, footer{ display:none !important }
+      header.top{ padding:0 0 6px; background:none }
+      body{ font-size:11pt; line-height:1.55 }
+      .wrap{ max-width:none; padding:0 }
+      main{ padding:6px 0 0 }
+      h2{ margin:14px 0 6px; font-size:15pt }
+      .step{ padding:8px 0 } .pics, h3, ol.taps{ break-inside:avoid } h3{ break-after:avoid }
+      .pics{ flex-wrap:nowrap; margin:2px 0 4px } .pics img{ width:15% } .pics .fig{ flex:0 0 34%; min-width:0 }
+      #ikkyoku{ break-after:avoid } .step p, .taps li{ margin:3px 0 }
+      .card{ break-inside:avoid }
+      a{ color:inherit }
+      a[href^="/komadori/placement"]::after{ content:"（shogi.nkkuma.tokyo/komadori/placement.html）"; font-size:9pt; color:#555 }
+      #komattara{ break-before:page }
+      .sheet{ break-before:page }
+      table.rec td{ height:44px }
+    }
+  </style>
+  <style>
+    /* 共通ヘッダー（index.html 以外で同じもの）。スマホはメニューをボタンにまとめる（CSS だけ） */
+    .nk-head { position: relative; z-index: 30; display: flex; align-items: center; margin: 0; padding: 12px 16px; background: #fff; border: 0; border-bottom: 1px solid #eee;
+      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif; line-height: 1; text-align: left; box-sizing: border-box; }
+    .nk-head * { box-sizing: border-box; }
+    .nk-head .nk-logo { color: #111; text-decoration: none; font-weight: 900; font-size: 17px; letter-spacing: .28em; }
+    .nk-head .nk-t { position: absolute; opacity: 0; pointer-events: none; }
+    .nk-head .nk-b { margin: 0 0 0 auto; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: #f2f2f4; color: #111;
+      font-size: 13.5px; font-weight: 700; line-height: 1.4; cursor: pointer; user-select: none; }
+    .nk-head .nk-b span, .nk-head .nk-b span::before, .nk-head .nk-b span::after { display: block; width: 14px; height: 2px; border-radius: 2px; background: currentColor; position: relative; }
+    .nk-head .nk-b span::before, .nk-head .nk-b span::after { content: ""; position: absolute; left: 0; }
+    .nk-head .nk-b span::before { top: -5px; }
+    .nk-head .nk-b span::after { top: 5px; }
+    .nk-head .nk-t:focus-visible + .nk-b { outline: 2px solid #e5672e; outline-offset: 2px; }
+    .nk-head nav { display: none; position: absolute; right: 12px; top: calc(100% + 6px); min-width: 200px; margin: 0; padding: 6px; flex-direction: column;
+      background: #fff; border: 1px solid #eee; border-radius: 16px; box-shadow: 0 14px 34px rgba(0,0,0,.14); }
+    .nk-head .nk-t:checked ~ nav { display: flex; }
+    .nk-head nav a { display: block; margin: 0; padding: 11px 14px; border-radius: 10px; color: #111; text-decoration: none; font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .nk-head nav a[aria-current] { color: #e5672e; }
+    .nk-head a:focus-visible { outline: 2px solid #e5672e; outline-offset: 2px; }
+    @media (min-width: 760px) {
+      .nk-head { padding: 16px 24px; }
+      .nk-head .nk-b { display: none; }
+      .nk-head nav { display: flex; position: static; flex-direction: row; gap: 26px; margin-left: auto; min-width: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+      .nk-head nav a { padding: 0; border-radius: 0; font-size: 14px; color: #555; }
+      .nk-head nav a:hover { color: #111; }
+      .nk-head nav a[aria-current] { color: #111; box-shadow: inset 0 -2px 0 #e5672e; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nk-head">
+    <a class="nk-logo" href="/">えぬっくま</a>
+    <input type="checkbox" id="nk-t" class="nk-t"><label for="nk-t" class="nk-b"><span></span>メニュー</label>
+    <nav aria-label="サイトのメニュー">
+      <a href="/photo.html">写真をKIFに</a>
+      <a href="/taikai.html">大会・教室</a>
+      <a href="/blog.html">ブログ</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </header>
+
+  <header class="top">
+    <div class="wrap">
+      <h1 class="title">係の方へ ― コマドリのセットが届いたら</h1>
+      <div class="sub">盤の横に iPhone を置いて、対局を棋譜にするセットです。箱を開けてから返すまで、このページだけで進められるように書きました。印刷しても読めます。</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <div class="card key">
+      <div class="key-h">大事なこと 3 つ</div>
+      <ol class="key-list">
+        <li><b>対局中は、iPhone を盤の横に置いたまま触りません。</b></li>
+        <li><b>記録を始めるのは、駒を並べて振り駒が終わってから。</b></li>
+        <li><b>うまくいかなくても、対局は止めません。</b>その卓のことを記録表に書いておけば大丈夫です。</li>
+      </ol>
+      <p class="small">棋譜は直さなくて大丈夫です。佐藤がインターネットで読み取りの様子を見ていて、違うところがあれば直してお知らせします。</p>
+    </div>
+
+    <nav class="toc" aria-label="このページの中">
+      <a href="#nakami">箱の中身</a>
+      <a href="#hajime">はじめに一度だけ</a>
+      <a href="#ikkyoku">1 局ごと</a>
+      <a href="#komattara">困ったとき</a>
+      <a href="#henso">片付けと返送</a>
+      <a href="#kirokuhyo">記録表</a>
+    </nav>
+
+    <h2 id="nakami">箱の中身</h2>
+    <ul class="check">
+      <li>iPhone SE　4 台（裏に ①〜④ の番号）</li>
+      <li>スタンド（エレコム）　4 台</li>
+      <li>充電ケーブル　4 本、4 口の充電器　1 つ</li>
+      <li>モバイル Wi-Fi ルーター　1 台</li>
+      <li>記録表、このページの QR のカード</li>
+      <li>返送用の着払い伝票</li>
+    </ul>
+    <p class="small muted">iPhone のアプリと設定は済ませてあります。設定を変える必要はありません。</p>
+
+    <h2 id="hajime">はじめに一度だけ（会場で）</h2>
+    <ol class="steps-plain">
+      <li><b>ルーターの電源を入れます。</b>机の上など、iPhone から近いところに置きます。iPhone は自動でつながります。</li>
+      <li><b>スタンドを組み立てます。</b>道具は付いてくる六角レンチだけです。<a href="/komadori/placement.html#kumitate">組み立ての動画（31 秒）</a></li>
+      <li><b>充電器をコンセントに差します。</b>ケーブルが卓まで届くなら、対局中も iPhone をつないだままにします。</li>
+      <li><b>iPhone の電源を入れ</b>（右側のボタンを長押し）、ホームの「コマドリ」を開きます。</li>
+    </ol>
+
+    <h2 id="ikkyoku">1 局ごと</h2>
+
+    <section class="step">
+      <div class="num">1</div>
+      <div class="step-body">
+        <h3>置く</h3>
+        <div class="pics">
+          <img src="/komadori/howto-1.jpg" alt="盤の横にスタンドを置いた写真と、そのときのスマホの画面" width="540" height="960" loading="lazy">
+          <div class="fig"><svg class="side" style="font-family:inherit" viewBox="0 0 600 440" role="img" aria-label="横から見た図。土台は盤の縁から15cm。スマホは縦置きで60度倒す。レンズは盤の面から約46cm。">
+        <line x1="20" y1="400" x2="580" y2="400" stroke="#dddddd" stroke-width="2"/>
+        <text font-size="12" fill="#555555" x="560" y="420" text-anchor="end">机</text>
+        <rect x="320" y="388.6" width="198" height="11.4" fill="#D8B46A" stroke="#A9843F"/>
+        <text font-size="14" fill="#111111" x="419" y="380" text-anchor="middle">盤</text>
+        <polygon points="227.4,110 320,388.6 518,388.6" fill="#0077cc" fill-opacity="0.10"/>
+        <line x1="227.4" y1="110" x2="388" y2="388.6" stroke="#0077cc" stroke-dasharray="5 5" stroke-width="1.5"/>
+        <rect x="122" y="393" width="108" height="7" rx="3" fill="#3B4442"/>
+        <rect x="173" y="131" width="6" height="262" fill="#3B4442"/>
+        <line x1="176" y1="131" x2="191" y2="131" stroke="#3B4442" stroke-width="5"/>
+        <line x1="159.8" y1="149" x2="237.7" y2="104" stroke="#111111" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="227.4" cy="110" r="5" fill="#0077cc" stroke="#ffffff" stroke-width="2"/>
+        <text font-size="14" fill="#111111" x="232" y="92">レンズ</text>
+        <line x1="191" y1="131" x2="191" y2="66" stroke="#555555" stroke-dasharray="3 4"/>
+        <path d="M191,81 A50,50 0 0 1 234.3,106" fill="none" stroke="#0077cc" stroke-width="2"/>
+        <text font-size="15" font-weight="700" fill="#0077cc" x="110" y="80">60° 倒す</text>
+        <line x1="560" y1="110" x2="560" y2="388.6" stroke="#555555"/>
+        <line x1="553" y1="110" x2="567" y2="110" stroke="#555555"/>
+        <line x1="553" y1="388.6" x2="567" y2="388.6" stroke="#555555"/>
+        <line x1="232" y1="110" x2="553" y2="110" stroke="#dddddd" stroke-dasharray="2 4"/>
+        <text font-size="14" fill="#111111" x="552" y="250" text-anchor="end">約 46cm</text>
+        <line x1="230" y1="424" x2="320" y2="424" stroke="#0077cc" stroke-width="2"/>
+        <line x1="230" y1="416" x2="230" y2="432" stroke="#0077cc" stroke-width="2"/>
+        <line x1="320" y1="416" x2="320" y2="432" stroke="#0077cc" stroke-width="2"/>
+        <text font-size="15" font-weight="700" fill="#0077cc" x="275" y="418" text-anchor="middle">15cm</text>
+        <text font-size="12" fill="#555555" x="176" y="420" text-anchor="middle">土台</text>
+      </svg></div>
+        </div>
+        <p>スタンドを盤の横（対局者と対局者のあいだ）に置き、<b>土台を盤の縁から 15cm</b> 離します。iPhone を縦にして、盤のほうへ <b>60°</b> 倒します。画面で盤の四隅が見えれば大丈夫です。</p>
+        <p>記録表に、端末の番号・卓・対局者の名前を書きます。</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="num">2</div>
+      <div class="step-body">
+        <h3>始める（振り駒のあと）</h3>
+        <div class="pics one"><img src="/komadori/howto-2.jpg" alt="先手の側を選ぶ画面" width="540" height="960" loading="lazy"></div>
+        <ol class="taps">
+          <li><span class="btn">対局を記録する</span>→<span class="btn">はじめる</span></li>
+          <li>手合割で<span class="btn">平手</span>→<span class="btn">つぎへ</span></li>
+          <li>駒を並べ終えたら<span class="btn">固定した</span></li>
+          <li>盤の枠が出たら、先手が座っている側（画面の左か右）を押す</li>
+          <li>線が盤の線と重なっていれば<span class="btn">この枠で記録する</span></li>
+        </ol>
+        <p>3・2・1 で記録が始まり、「よろしくおねがいします」と声が出ます。</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="num">3</div>
+      <div class="step-body">
+        <h3>対局中</h3>
+        <p>iPhone には触りません。指した手が画面に並びます。画面の下に「録画を送っています（… MB）」と出ていれば、送れています。</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="num">4</div>
+      <div class="step-body">
+        <h3>終える（駒を片づける前に）</h3>
+        <div class="pics one"><img src="/komadori/howto-4.jpg" alt="対局おわりのボタンがある記録中の画面" width="540" height="960" loading="lazy"></div>
+        <p><span class="btn">対局おわり</span>を押し、投了などの終わり方を選びます。</p>
+        <p>「録画の残りを送っています」と出たら、終わるまで待ちます。<b>数分たっても終わらないときは<span class="btn">あとで送る</span></b>を押します。棋譜はこの iPhone の中で作り、録画は片付けのときに送ります。</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="num">5</div>
+      <div class="step-body">
+        <h3>KOMAYUI に入れる</h3>
+        <p>棋譜ができたら<span class="btn">QRで渡す</span>を押して、QR を出します。KOMAYUI の対局カードの右下<span class="btn">コマドリ読み込み</span>から、この QR を読みます。記録表の「KOMAYUI」に印をつけます。</p>
+        <p class="small muted">棋譜の画面を閉じてしまったときは、ホームの「きろく」からその対局を開くと、また「QRで渡す」が出ます。KOMAYUI を使わない卓は、そのままで大丈夫です。棋譜は iPhone に残ります。</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="num">6</div>
+      <div class="step-body">
+        <h3>次の対局へ</h3>
+        <p><span class="btn">とじる</span>でホームに戻り、1 から同じようにします。</p>
+      </div>
+    </section>
+
+    <h2 id="komattara">困ったとき</h2>
+    <dl class="faq">
+      <dt>盤の枠が見つからない、盤の端が切れる</dt>
+      <dd>土台を盤から少し離して（18〜20cm）、倒す角度を 60° に近づけます。盤の四隅に、駒箱や手が乗っていないかも見てください。</dd>
+      <dt>「録画を送れなくなりました。棋譜はこの端末で作ります」と出た</dt>
+      <dd>そのまま続けて大丈夫です。記録表のメモに「送れない」と書いておいてください。</dd>
+      <dt>ルーターのランプが消えた、つながらない</dt>
+      <dd>ルーターの電源を入れ直します。つながらないあいだも、録画は iPhone の中にたまり、つながると続きから送ります。</dd>
+      <dt>画面が暗くなった</dt>
+      <dd>画面を軽く 1 回触ります。ロック画面になっていたら、その対局の記録は止まっています。記録表に「止まった」と時刻を書いてください。</dd>
+      <dt>途中で「とじる」を押してしまった</dt>
+      <dd><span class="btn">ここまでを残して閉じる</span>を選びます。ここまでの棋譜は残りますが、続きは記録できません。記録表に時刻を書いておいてください。</dd>
+      <dt>アプリが閉じた、動かなくなった</dt>
+      <dd>その対局の記録はあきらめて、対局はそのまま続けます。記録表に「止まった」と時刻を書き、次の対局からまた使います。</dd>
+      <dt>電池が少ない</dt>
+      <dd>ケーブルをつなぎます。卓まで届かないときは、対局の合間に充電します。</dd>
+      <dt>QR が読めない</dt>
+      <dd>iPhone の画面を明るくして、読み取り側に近づけます。それでも読めないときは記録表に書いておいてください。佐藤があとから棋譜をお送りします。</dd>
+    </dl>
+    <div class="card contact">
+      <b>わからないとき</b>は、佐藤 旭に電話かメッセージをください（番号は箱のカードに書いてあります）。<b>端末の番号と、画面の写真</b>を送ってもらえると早く分かります。
+      <div class="small muted">メール <a href="mailto:nkkumaservice@gmail.com">nkkumaservice@gmail.com</a></div>
+    </div>
+
+    <h2 id="henso">片付けと返送</h2>
+    <ol class="steps-plain">
+      <li>ホームに「送れなかった録画」が出ている iPhone は、<span class="btn">録画を送る</span>を押し、送り終わるまで待ちます。ルーターの電源は入れたままにします。</li>
+      <li>iPhone とルーターの電源を切ります。</li>
+      <li>届いたときと同じように箱に入れます。記録表も一緒に入れます。</li>
+      <li>着払い伝票を貼って、ヤマト運輸に出します。</li>
+    </ol>
+
+    <section id="kirokuhyo" class="sheet">
+      <h2>記録表</h2>
+      <p class="small muted">1 局 1 行。あとで、どの棋譜がどの対局かを突き合わせるのに使います。</p>
+      <table class="rec">
+        <thead><tr><th class="c-no">端末</th><th class="c-tk">卓</th><th>先手</th><th>後手</th><th class="c-t">始めた時刻</th><th class="c-k">KOMAYUI</th><th>メモ</th></tr></thead>
+        <tbody>
+          <tr><td class="c-no">①</td><td></td><td></td><td></td><td></td><td class="c-k">□</td><td></td></tr>
+          <tr><td class="c-no">②</td><td></td><td></td><td></td><td></td><td class="c-k">□</td><td></td></tr>
+          <tr><td class="c-no">③</td><td></td><td></td><td></td><td></td><td class="c-k">□</td><td></td></tr>
+          <tr><td class="c-no">④</td><td></td><td></td><td></td><td></td><td class="c-k">□</td><td></td></tr>
+          <tr><td class="c-no">①</td><td></td><td></td><td></td><td></td><td class="c-k">□</td><td></td></tr>
+          <tr><td class="c-no">②</td><td></td><td></td><td></td><td></td><td class="c-k">□</td><td></td></tr>
+          <tr><td class="c-no">③</td><td></td><td></td><td></td><td></td><td class="c-k">□</td><td></td></tr>
+          <tr><td class="c-no">④</td><td></td><td></td><td></td><td></td><td class="c-k">□</td><td></td></tr>
+          <tr><td class="c-no">①</td><td></td><td></td><td></td><td></td><td class="c-k">□</td><td></td></tr>
+          <tr><td class="c-no">②</td><td></td><td></td><td></td><td></td><td class="c-k">□</td><td></td></tr>
+          <tr><td class="c-no">③</td><td></td><td></td><td></td><td></td><td class="c-k">□</td><td></td></tr>
+          <tr><td class="c-no">④</td><td></td><td></td><td></td><td></td><td class="c-k">□</td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="small muted">メモの例：止まった（時刻）、送れない、あとで送る、QR が読めない</p>
+    </section>
+
+  </main>
+
+
+  <footer>
+    <div class="wrap">コマドリ（iPhone版・Android版）／ 運営者：佐藤 旭 ／ <a href="mailto:nkkumaservice@gmail.com">nkkumaservice@gmail.com</a></div>
+  </footer>
+</body>
+</html>
