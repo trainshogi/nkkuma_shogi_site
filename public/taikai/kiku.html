@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow">
+  <title>困ったときに聞く | コマドリ</title>
+  <meta name="description" content="コマドリのセットを使う係の方が、困ったときに声か文字で聞けるページです。" />
+  <style>
+    :root{ --bg:#ffffff; --card:#f6f6f7; --text:#111111; --muted:#555555; --accent:#0077cc; --border:#dddddd; --hi:#e5672e; --hi-soft:#fff3ec; --me:#e9f3ff; }
+    @media (prefers-color-scheme: dark){
+      :root:not([data-theme="light"]){ --bg:#151515; --card:#222224; --text:#f2f2f2; --muted:#b5b5b5; --accent:#5fb0ff; --border:#3a3a3c; --hi:#f07a43; --hi-soft:#33241c; --me:#1d2d40; color-scheme:dark; }
+    }
+    :root[data-theme="dark"]{ --bg:#151515; --card:#222224; --text:#f2f2f2; --muted:#b5b5b5; --accent:#5fb0ff; --border:#3a3a3c; --hi:#f07a43; --hi-soft:#33241c; --me:#1d2d40; color-scheme:dark; }
+    *{ box-sizing:border-box }
+    html, body{ margin:0; padding:0; height:100%; background:var(--bg); color:var(--text);
+      font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", Meiryo, "Noto Sans JP", sans-serif; line-height:1.7; }
+    a{ color:var(--accent) }
+    .app{ display:flex; flex-direction:column; height:100%; height:100dvh; max-width:640px; margin:0 auto }
+    header{ padding:12px 16px 8px; border-bottom:1px solid var(--border) }
+    h1{ font-size:19px; margin:0; line-height:1.4 }
+    .back{ font-size:13px; text-decoration:none }
+    .safe{ margin:8px 0 0; padding:8px 12px; border-radius:10px; background:var(--hi-soft); border:1px solid var(--hi); font-size:13.5px; line-height:1.55 }
+    .safe b{ color:var(--hi) }
+    #log{ flex:1; overflow-y:auto; padding:12px 16px; -webkit-overflow-scrolling:touch }
+    .msg{ margin:8px 0; padding:10px 14px; border-radius:16px; max-width:88%; white-space:pre-wrap; word-break:break-word; font-size:16px }
+    .bot{ background:var(--card); border:1px solid var(--border); border-top-left-radius:4px }
+    .me{ background:var(--me); margin-left:auto; border-top-right-radius:4px }
+    .me img{ display:block; max-width:160px; border-radius:8px; margin-bottom:6px }
+    .msg .again{ display:inline-block; margin-top:4px; font-size:13px; color:var(--accent); background:none; border:0; padding:0; cursor:pointer }
+    .wait{ color:var(--muted) }
+    .chips{ display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 10px }
+    .chips button{ font:inherit; font-size:14px; padding:6px 12px; border-radius:999px; border:1px solid var(--border); background:var(--bg); color:var(--text); cursor:pointer }
+    .composer{ border-top:1px solid var(--border); padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:var(--bg) }
+    .row{ display:flex; gap:8px; align-items:flex-end }
+    textarea{ flex:1; font:inherit; font-size:16px; min-height:44px; max-height:120px; padding:9px 12px; border-radius:12px; border:1px solid var(--border); background:var(--bg); color:var(--text); resize:none }
+    .icon{ flex:0 0 44px; height:44px; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center }
+    .send{ background:var(--accent); color:#fff; border-color:var(--accent); font-size:15px; font-weight:700; flex-basis:56px }
+    .mic{ width:100%; margin-bottom:8px; height:50px; border-radius:25px; border:0; background:var(--hi); color:#fff; font:inherit; font-size:18px; font-weight:800; cursor:pointer }
+    .mic.on{ background:#c62828; animation:pulse 1.2s infinite }
+    @keyframes pulse{ 50%{ opacity:.75 } }
+    .opts{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:6px; font-size:12px; white-space:nowrap; color:var(--muted) }
+    .opts label{ display:flex; align-items:center; gap:6px }
+    .photo-note{ font-size:13px; color:var(--muted); margin:0 0 6px; display:none }
+    .photo-note.show{ display:flex; align-items:center; gap:8px }
+    .photo-note img{ height:40px; border-radius:6px }
+    .photo-note button{ font:inherit; font-size:13px; border:0; background:none; color:var(--accent); cursor:pointer }
+    [hidden]{ display:none !important }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="back" href="/taikai/kakari.html">← 係の方のページ</a>
+    <h1>困ったときに聞く</h1>
+    <div class="safe"><b>急ぐときは</b>　その台の記録はやめて、対局は続けます。記録表に番号・時刻・起きたことをメモすれば大丈夫です。</div>
+  </header>
+
+  <div id="log" aria-live="polite">
+    <div class="msg bot">コマドリのセットで困ったら、下のボタンを押して話すか、文字で書いてください。iPhone の番号と、画面に出ている文字も教えてください。</div>
+    <div class="chips" id="chips">
+      <button type="button">盤の枠が合いません</button>
+      <button type="button">「録画を送っています」の数字が増えません</button>
+      <button type="button">画面が暗くなりました</button>
+      <button type="button">アプリが動かなくなりました</button>
+      <button type="button">ルーターにつながりません</button>
+      <button type="button">QR が読めません</button>
+    </div>
+  </div>
+
+  <div class="composer">
+    <button type="button" class="mic" id="mic">押して話す</button>
+    <div class="photo-note" id="photoNote"><img id="photoThumb" alt="付ける写真"><span>この写真を一緒に送ります</span><button type="button" id="photoDrop">やめる</button></div>
+    <div class="row">
+      <button type="button" class="icon" id="photoBtn" aria-label="画面の写真を付ける" title="画面の写真を付ける">📷</button>
+      <input type="file" id="photoIn" accept="image/*" hidden>
+      <textarea id="text" rows="1" placeholder="書いても聞けます"></textarea>
+      <button type="button" class="icon send" id="send">送る</button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="speakOn" checked> 答えを声で読む</label>
+      <span>質問は見直しに使います</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // 答えを返す口。aws-nkkuma の KakariHelpStack を入れたあとの URL（…/ask）。
+  var API_URL = '';
+  // 試しの版だけ: 口がまだないときに使う、係の方のページの中身と決まり。
+  var KNOWLEDGE = null;
+
+  var SAFE = 'いま、うまく答えられませんでした。その台の記録はやめて、対局はそのまま続けてください。記録表のメモに、端末の番号と時刻と、起きたことを書いておいてください。佐藤があとで確かめます。';
+  var MAX_KEEP = 20;
+
+  var log = document.getElementById('log');
+  var chips = document.getElementById('chips');
+  var textEl = document.getElementById('text');
+  var sendBtn = document.getElementById('send');
+  var micBtn = document.getElementById('mic');
+  var speakOn = document.getElementById('speakOn');
+  var photoBtn = document.getElementById('photoBtn');
+  var photoIn = document.getElementById('photoIn');
+  var photoNote = document.getElementById('photoNote');
+  var photoThumb = document.getElementById('photoThumb');
+
+  var history = [];      // [{role, text}]
+  var photo = null;      // {b64, url}
+  var busy = false;
+
+  // ---- 試しの版の口（claude.ai の上で開いたときだけ） ----
+  var cap = { sample: null, tts: null, dictation: null };
+  if (window.claude && window.claude.use) {
+    ['sample', 'tts', 'dictation'].forEach(function (n) {
+      window.claude.use(n).then(function (v) { cap[n] = v; if (n === 'dictation') setupMic(); }).catch(function () {});
+    });
+  }
+
+  function scrollDown() { log.scrollTop = log.scrollHeight; }
+  function bubble(cls, text, img) {
+    var d = document.createElement('div');
+    d.className = 'msg ' + cls;
+    if (img) { var i = document.createElement('img'); i.src = img; i.alt = '送った写真'; d.appendChild(i); }
+    d.appendChild(document.createTextNode(text));
+    log.appendChild(d); scrollDown();
+    return d;
+  }
+
+  // ---- 声で読む ----
+  var jaVoice = null;
+  function pickVoice() {
+    if (!('speechSynthesis' in window)) return;
+    var vs = speechSynthesis.getVoices();
+    jaVoice = vs.filter(function (v) { return /^ja/i.test(v.lang); })[0] || null;
+  }
+  if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  var unlocked = false;
+  function unlockSpeech() {   // iPhone は、押した操作のなかで一度鳴らさないと、あとで読めない
+    if (unlocked || !('speechSynthesis' in window)) return;
+    unlocked = true;
+    try { var u = new SpeechSynthesisUtterance(''); speechSynthesis.speak(u); } catch (e) {}
+  }
+  function stopSpeech() {
+    try { if (cap.tts) cap.tts.stop(); } catch (e) {}
+    try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
+  }
+  function speak(text) {
+    if (!speakOn.checked) return;
+    stopSpeech();
+    if (cap.tts) { cap.tts.speak(text.slice(0, 2000)).catch(function () {}); return; }
+    if (!('speechSynthesis' in window)) return;
+    try {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice; u.rate = 1.0;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  speakOn.addEventListener('change', function () { if (!speakOn.checked) stopSpeech(); });
+
+  // ---- 写真 ----
+  photoBtn.addEventListener('click', function () { photoIn.click(); });
+  photoIn.addEventListener('change', function () {
+    var f = photoIn.files && photoIn.files[0];
+    photoIn.value = '';
+    if (!f) return;
+    var img = new Image();
+    var src = URL.createObjectURL(f);
+    img.onload = function () {
+      var s = Math.min(1, 1280 / Math.max(img.width, img.height));
+      var c = document.createElement('canvas');
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      var url = c.toDataURL('image/jpeg', 0.8);
+      URL.revokeObjectURL(src);
+      photo = { url: url, b64: url.split(',')[1] };
+      photoThumb.src = url; photoNote.classList.add('show');
+      textEl.focus();
+    };
+    img.onerror = function () { URL.revokeObjectURL(src); bubble('bot', '写真を読み込めませんでした。'); };
+    img.src = src;
+  });
+  document.getElementById('photoDrop').addEventListener('click', function () { photo = null; photoNote.classList.remove('show'); });
+
+  // ---- 送る ----
+  function trimmed() {
+    var h = history.slice(-MAX_KEEP);
+    while (h.length && h[0].role !== 'user') h.shift();
+    return h;
+  }
+  function askServer(msgs, img) {
+    return fetch(API_URL, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ messages: msgs, image: img ? img.b64 : undefined })
+    }).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.answer) throw new Error(j.error || r.status); return j.answer; }); });
+  }
+  function askSample(msgs, img) {
+    var input = msgs.map(function (m, i) {
+      return { role: m.role, content: i === 0 ? KNOWLEDGE + '\n\n# ここから係の方の質問です\n' + m.text : m.text };
+    });
+    var opts = { cache: false, modelTier: 'default' };
+    var p = Promise.resolve();
+    if (img) {
+      p = fetch(img.url).then(function (r) { return r.blob(); }).then(function (b) { opts.images = [b]; });
+    }
+    return p.then(function () { return cap.sample(input, opts); }).then(function (r) { return r.text; });
+  }
+  function send(text) {
+    text = (text || '').trim();
+    if (busy || (!text && !photo)) return;
+    if (!text) text = 'この画面の写真を見てください。どうすればいいですか。';
+    unlockSpeech(); stopSpeech();
+    chips.hidden = true;
+    var img = photo; photo = null; photoNote.classList.remove('show');
+    bubble('me', text, img && img.url);
+    textEl.value = '';
+    history.push({ role: 'user', text: text.slice(0, 800) });
+    busy = true; sendBtn.disabled = true;
+    var wait = bubble('bot wait', '考えています…');
+    var call = API_URL ? askServer : (KNOWLEDGE && cap.sample ? askSample : null);
+    var done = call ? call(trimmed(), img) : Promise.reject(new Error('no backend'));
+    done.then(function (answer) {
+      wait.remove();
+      history.push({ role: 'assistant', text: answer.slice(0, 800) });
+      bubble('bot', answer); speak(answer);
+    }).catch(function () {
+      wait.remove();
+      history.pop();   // 答えられなかった質問は、会話に残さない（もう一度送れるように）
+      var d = bubble('bot', SAFE);
+      var again = document.createElement('button');
+      again.className = 'again'; again.type = 'button'; again.textContent = 'もう一度送る';
+      again.addEventListener('click', function () { again.remove(); textEl.value = text; send(text); });
+      d.appendChild(document.createElement('br')); d.appendChild(again);
+      speak(SAFE);
+    }).then(function () { busy = false; sendBtn.disabled = false; });
+  }
+  sendBtn.addEventListener('click', function () { send(textEl.value); });
+  chips.addEventListener('click', function (e) { if (e.target.tagName === 'BUTTON') send(e.target.textContent); });
+
+  // ---- 話す ----
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var rec = null, listening = false, heard = '';
+  function micState(on) {
+    listening = on;
+    micBtn.classList.toggle('on', on);
+    micBtn.textContent = on ? '聞いています… 終わったら押す' : '押して話す';
+  }
+  function finishListening() {
+    micState(false);
+    var t = (textEl.value || '').trim();
+    if (t) send(t);
+  }
+  function setupMic() {
+    if (cap.dictation) {
+      cap.dictation.onPartial(function (e) { textEl.value = heard + e.text; });
+      cap.dictation.onFinal(function (e) { heard += e.text; textEl.value = heard; });
+      cap.dictation.onState(function (e) { if (e.state === 'idle' && listening) finishListening(); });
+    }
+    micBtn.hidden = !(cap.dictation || SR);
+  }
+  setupMic();
+  micBtn.addEventListener('click', function () {
+    unlockSpeech(); stopSpeech();
+    if (busy) return;
+    if (cap.dictation) {
+      if (listening) { cap.dictation.stop().catch(function () {}); return; }
+      heard = ''; textEl.value = ''; micState(true);
+      cap.dictation.start({ language: 'ja' }).catch(function (e) {
+        micState(false);
+        if (e && e.code === 'not_granted') micBtn.hidden = !SR;
+      });
+      return;
+    }
+    if (!SR) return;
+    if (listening && rec) { rec.stop(); return; }
+    rec = new SR();
+    rec.lang = 'ja-JP'; rec.interimResults = true; rec.continuous = false;
+    textEl.value = '';
+    rec.onresult = function (e) {
+      var t = '';
+      for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+      textEl.value = t;
+    };
+    rec.onerror = function (e) {
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+        bubble('bot', 'マイクが使えませんでした。文字で書くか、キーボードのマイクのボタンで話してください。');
+      }
+    };
+    rec.onend = function () { if (listening) finishListening(); };
+    micState(true);
+    try { rec.start(); } catch (e) { micState(false); }
+  });
+})();
+</script>
+</body>
+</html>
