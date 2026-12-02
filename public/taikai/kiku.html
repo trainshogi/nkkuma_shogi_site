@@ -25,6 +25,11 @@
     #log{ flex:1; overflow-y:auto; padding:12px 16px; -webkit-overflow-scrolling:touch }
     .msg{ margin:8px 0; padding:10px 14px; border-radius:16px; max-width:88%; white-space:pre-wrap; word-break:break-word; font-size:16px }
     .bot{ background:var(--card); border:1px solid var(--border); border-top-left-radius:4px }
+    .botrow{ display:flex; gap:8px; align-items:flex-start }
+    .botrow .msg{ margin-top:2px }
+    .kuma{ flex:0 0 36px; width:36px; height:42px; object-fit:contain }
+    .head{ display:flex; align-items:center; gap:10px }
+    .head img{ width:44px; height:51px; object-fit:contain }
     .me{ background:var(--me); margin-left:auto; border-top-right-radius:4px }
     .me img{ display:block; max-width:160px; border-radius:8px; margin-bottom:6px }
     .msg .again{ display:inline-block; margin-top:4px; font-size:13px; color:var(--accent); background:none; border:0; padding:0; cursor:pointer }
@@ -52,12 +57,12 @@
 <div class="app">
   <header>
     <a class="back" href="/taikai/kakari.html">← 係の方のページ</a>
-    <h1>困ったときに聞く</h1>
+    <div class="head"><img src="/img/kuma-20261018.png" alt="えぬっくま" width="197" height="228"><div><h1>困ったときに聞く</h1><div class="small" style="font-size:13px;color:var(--muted)">えぬっくまがお答えします</div></div></div>
     <div class="safe"><b>急ぐときは</b>　その台の記録はやめて、対局は続けます。記録表に番号・時刻・起きたことをメモすれば大丈夫です。</div>
   </header>
 
   <div id="log" aria-live="polite">
-    <div class="msg bot">コマドリのセットで困ったら、下のボタンを押して話すか、文字で書いてください。iPhone の番号と、画面に出ている文字も教えてください。</div>
+    <div class="botrow"><img class="kuma" src="/img/kuma-20261018.png" alt=""><div class="msg bot">えぬっくまです。コマドリのセットで困ったら、下のボタンを押して話すか、文字で書いてください。iPhone の番号と、画面に出ている文字も教えてください。</div></div>
     <div class="chips" id="chips">
       <button type="button">盤の枠が合いません</button>
       <button type="button">「録画を送っています」の数字が増えません</button>
@@ -93,6 +98,7 @@
 
   var SAFE = 'いま、うまく答えられませんでした。その台の記録はやめて、対局はそのまま続けてください。記録表のメモに、端末の番号と時刻と、起きたことを書いておいてください。佐藤があとで確かめます。';
   var MAX_KEEP = 20;
+  var KUMA = '/img/kuma-20261018.png';
 
   var log = document.getElementById('log');
   var chips = document.getElementById('chips');
@@ -123,7 +129,13 @@
     d.className = 'msg ' + cls;
     if (img) { var i = document.createElement('img'); i.src = img; i.alt = '送った写真'; d.appendChild(i); }
     d.appendChild(document.createTextNode(text));
-    log.appendChild(d); scrollDown();
+    if (/\bbot\b/.test(cls)) {
+      var row = document.createElement('div'); row.className = 'botrow';
+      var k = document.createElement('img'); k.className = 'kuma'; k.src = KUMA; k.alt = '';
+      row.appendChild(k); row.appendChild(d); log.appendChild(row);
+      d.remove = function () { row.parentNode && row.parentNode.removeChild(row); };
+    } else { log.appendChild(d); }
+    scrollDown();
     return d;
   }
 
