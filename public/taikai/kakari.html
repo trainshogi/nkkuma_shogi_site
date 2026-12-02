@@ -37,6 +37,11 @@
     .fig svg{ width:100%; height:auto; display:block }
     ol.taps{ padding-left:1.4em; margin:6px 0 } ol.taps li{ margin:5px 0 }
     .btn{ display:inline-block; margin:1px 2px; padding:0 8px; border-radius:6px; background:#fff0e8; border:1px solid #f3c3a8; font-weight:700; line-height:1.6; white-space:nowrap }
+    .shots{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:8px 0 }
+    .shots figure{ margin:0 } .shots img{ width:100%; height:auto; border-radius:8px; border:1px solid var(--border); display:block }
+    .shots figcaption{ font-size:13.5px; line-height:1.55; margin-top:4px } .shots figcaption .btn{ font-size:12.5px; white-space:normal }
+    ol.legend{ padding-left:1.5em; margin:6px 0 } ol.legend li{ margin:4px 0 } ol.legend li::marker{ color:#008cff; font-weight:800 }
+    .note-ok{ background:#eef6ff; border-color:#b9dcff }
     dl.faq dt{ font-weight:800; margin-top:14px } dl.faq dd{ margin:2px 0 0 0 }
     .contact{ margin-top:20px }
     table.rec{ width:100%; border-collapse:collapse; font-size:13px; table-layout:fixed }
@@ -44,6 +49,7 @@
     table.rec th{ background:#f2f2f4; font-size:12px; height:auto }
     .c-no{ width:3em; text-align:center !important } .c-k{ width:5.2em; text-align:center !important } th.c-k{ font-size:10.5px; letter-spacing:-0.02em } .c-tk{ width:2.6em } .c-t{ width:4.6em }
     footer{ border-top:1px solid var(--border); padding:20px 0; color:var(--muted); font-size:12px }
+    @media (max-width: 640px){ .shots{ grid-template-columns:1fr 1fr } }
     @media (max-width: 520px){ .pics img{ width:58% } .pics .fig{ flex-basis:100% } }
     @media print{
       @page{ size:A4; margin:12mm }
@@ -54,6 +60,7 @@
       main{ padding:6px 0 0 }
       h2{ margin:14px 0 6px; font-size:15pt }
       .step{ padding:8px 0 } .pics, h3, ol.taps{ break-inside:avoid } h3{ break-after:avoid }
+      .shots{ grid-template-columns:repeat(4,1fr); gap:6px 12px; padding:0 4% } .shots figure{ break-inside:avoid } .shots img{ width:70% } .shots figcaption{ font-size:8.5pt } .shots figcaption .btn{ font-size:8pt; padding:0 2px }
       .pics{ flex-wrap:nowrap; margin:2px 0 4px } .pics img{ width:15% } .pics .fig{ flex:0 0 34%; min-width:0 }
       #ikkyoku{ break-after:avoid } .step p, .taps li{ margin:3px 0 }
       .card{ break-inside:avoid }
@@ -122,7 +129,7 @@
         <li><b>記録を始めるのは、駒を並べて振り駒が終わってから。</b></li>
         <li><b>うまくいかなくても、対局は止めません。</b>その卓のことを記録表に書いておけば大丈夫です。</li>
       </ol>
-      <p class="small">棋譜は直さなくて大丈夫です。佐藤がインターネットで読み取りの様子を見ていて、違うところがあれば直してお知らせします。</p>
+      <p class="small">棋譜は直さなくて大丈夫です。画面の手が途中で違っていても、佐藤がインターネットで録画を見て、あとで直してお知らせします。</p>
     </div>
 
     <nav class="toc" aria-label="このページの中">
@@ -160,7 +167,7 @@
       <div class="step-body">
         <h3>置く</h3>
         <div class="pics">
-          <img src="/komadori/howto-1.jpg" alt="盤の横にスタンドを置いた写真と、そのときのスマホの画面" width="540" height="960" loading="lazy">
+          <img src="/komadori/howto-1.jpg" alt="盤の横にスタンドを置いた写真と、そのときのスマホの画面" width="540" height="960">
           <div class="fig"><svg class="side" style="font-family:inherit" viewBox="0 0 600 440" role="img" aria-label="横から見た図。土台は盤の縁から15cm。スマホは縦置きで60度倒す。レンズは盤の面から約46cm。">
         <line x1="20" y1="400" x2="580" y2="400" stroke="#dddddd" stroke-width="2"/>
         <text font-size="12" fill="#555555" x="560" y="420" text-anchor="end">机</text>
@@ -198,15 +205,17 @@
       <div class="num">2</div>
       <div class="step-body">
         <h3>始める（振り駒のあと）</h3>
-        <div class="pics one"><img src="/komadori/howto-2.jpg" alt="先手の側を選ぶ画面" width="540" height="960" loading="lazy"></div>
-        <ol class="taps">
-          <li><span class="btn">対局を記録する</span>→<span class="btn">はじめる</span></li>
-          <li>手合割で<span class="btn">平手</span>→<span class="btn">つぎへ</span></li>
-          <li>駒を並べ終えたら<span class="btn">固定した</span></li>
-          <li>「先手は、どちらがわですか」と出たら、先手が座っている側（画面の左か右）を押す。決まっていなければ、どちらでもかまいません</li>
-          <li>線が盤の線と重なっていれば<span class="btn">この枠で記録する</span></li>
-        </ol>
-        <p>3・2・1 で記録が始まり、「よろしくおねがいします」と声が出ます。</p>
+        <p>青い枠のところを順に押します。</p>
+        <div class="shots">
+          <figure><img src="/taikai/kakari/hajimeru-1-home.jpg" alt="はじめの画面。対局を記録するのボタン" width="380" height="826"><figcaption><b>1</b> <span class="btn">対局を記録する</span></figcaption></figure>
+          <figure><img src="/taikai/kakari/hajimeru-2-start.jpg" alt="説明の画面。はじめるのボタン" width="380" height="826"><figcaption><b>2</b> <span class="btn">はじめる</span></figcaption></figure>
+          <figure><img src="/taikai/kakari/hajimeru-3-hirate.jpg" alt="手合割の画面。平手と、つぎへのボタン" width="380" height="826"><figcaption><b>3</b> <span class="btn">平手</span> を選び、<span class="btn">つぎへ(カメラを固定する)</span><br><span class="small muted">対局者の名前は、入れると棋譜に入ります。空でも大丈夫です</span></figcaption></figure>
+          <figure><img src="/taikai/kakari/hajimeru-4-fixed.jpg" alt="カメラは固定できましたかの画面。固定した(対局はじめ)のボタン" width="380" height="826"><figcaption><b>4</b> 駒を並べ終えたら <span class="btn">固定した(対局はじめ)</span></figcaption></figure>
+          <figure><img src="/taikai/kakari/hajimeru-5-side.jpg" alt="先手は、どちらがわですかの画面。画面の左・右・下の矢印" width="380" height="826"><figcaption><b>5</b> 先手が座っている側の矢印を押す<br><span class="small muted">決まっていなければ、どれでもかまいません</span></figcaption></figure>
+          <figure><img src="/taikai/kakari/hajimeru-6-frame.jpg" alt="線が盤の線と重なっていますかの画面。この枠で記録するのボタン" width="380" height="826"><figcaption><b>6</b> 線が盤の線と重なっていれば <span class="btn">この枠で記録する</span><br><span class="small muted">ずれていたら、オレンジの角をつまんで盤の角に合わせます</span></figcaption></figure>
+          <figure><img src="/taikai/kakari/hajimeru-7-count.jpg" alt="3・2・1 と数える画面" width="380" height="826"><figcaption><b>7</b> 3・2・1 と数えます。触らずに待つと、記録が始まります（次の 3 の画面になります）</figcaption></figure>
+        </div>
+        <p class="small muted">画面の写真は別の iPhone で撮ったものです。iPhone SE では、ボタンの位置が少し違って見えます。</p>
       </div>
     </section>
 
@@ -214,7 +223,15 @@
       <div class="num">3</div>
       <div class="step-body">
         <h3>対局中</h3>
-        <p>iPhone には触りません。指した手が画面に並びます。画面の下に「録画を送っています（… MB）」と出ていれば、送れています。</p>
+        <p>iPhone には触りません。画面はこうなっています。</p>
+        <div class="pics one"><img src="/taikai/kakari/taikyokuchu-rec.jpg" alt="記録中の画面。1 記録しています、2 読み上げ中、3 手数と指し手、4 録画を送っています" width="380" height="826"></div>
+        <ol class="legend">
+          <li>「記録しています」…記録が続いています</li>
+          <li>「読み上げ中」…音は切ってお送りしています。声が出たら、ここを押すと止まります</li>
+          <li>手数と、いま読み取った手</li>
+          <li>「録画を送っています（… MB）」…数字が増えていれば、送れています</li>
+        </ol>
+        <div class="card note-ok"><b>画面の手が実際と違っても、気にしないでください。</b>途中で違う手が出ても、そのまま対局を続けてかまいません。録画をもとに佐藤があとで確かめて直します。</div>
       </div>
     </section>
 
@@ -222,7 +239,7 @@
       <div class="num">4</div>
       <div class="step-body">
         <h3>終える（駒を片づける前に）</h3>
-        <div class="pics one"><img src="/komadori/howto-4.jpg" alt="対局おわりのボタンがある記録中の画面" width="540" height="960" loading="lazy"></div>
+        <div class="pics one"><img src="/komadori/howto-4.jpg" alt="対局おわりのボタンがある記録中の画面" width="540" height="960"></div>
         <p><span class="btn">対局おわり</span>を押し、投了などの終わり方を選びます。</p>
         <p>「録画の残りを送っています」と出たら、終わるまで待ちます。<b>数分たっても終わらないときは<span class="btn">あとで送る</span></b>を押します。棋譜はこの iPhone の中で作り、録画は片付けのときに送ります。</p>
       </div>
